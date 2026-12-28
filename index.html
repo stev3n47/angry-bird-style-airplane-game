@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slingwing</title>
+<meta name="description" content="Fling a furious little plane as far and as high as it will go. Pick your crash landings, fire your rockets and fly round the world.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a9eee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Slingwing">
+<meta property="og:description" content="Fling a furious little plane as far and as high as it will go.">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="vendor/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<canvas id="game" aria-label="Slingwing. Drag the plane back and let go to launch it. Arrow keys aim, space launches. In the air, hold space to climb, down to dive and X for a rocket."></canvas>
+<main id="ui"></main>
+<div id="boot"><p>Fuelling up</p><i></i></div>
+<noscript><p style="position:absolute;inset:auto 0 20px;text-align:center">Slingwing needs JavaScript to run.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+// Paints a whole country away from the main thread and hands back finished pictures.
+import { bakeScene } from './scenery.js';
+export function pack(b, f) { const pic = (s) => f(s.canvas()); return { ...b, skyC: pic(b.sky), sky: null, L: b.layers.map(({ s, ...l }) => ({ ...l, s: { w: s.w, h: s.h }, c: pic(s) })), layers: null, landC: b.land && pic(b.land), land: b.land && { w: b.land.w, h: b.land.h }, G: pic(b.ground.s), ground: { x0: b.ground.x0, top: b.ground.top }, Cl: b.clouds.map(({ s, ...c }) => ({ ...c, s: { w: s.w, h: s.h }, c: pic(s) })), clouds: null }; }
+if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) self.onmessage = ({ data: [key, ...a] }) => { try { const give = []; const sc = pack(bakeScene(...a), (c) => { const b = c.transferToImageBitmap(); give.push(b); return b; }); self.postMessage({ key, sc }, give); } catch (e) { self.postMessage({ key, error: String(e) }); } };

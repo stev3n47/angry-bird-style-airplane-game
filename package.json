@@ -1,0 +1,13 @@
+{
+  "name": "slingwing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fling a furious little plane as far and as high as it will go.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check:haul": "node tools/check-haul.mjs",
+    "check:forts": "node tools/check-levels.mjs"
+  }
+}
